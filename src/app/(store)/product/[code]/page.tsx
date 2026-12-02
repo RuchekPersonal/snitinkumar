@@ -12,6 +12,7 @@ import { ProductGrid } from "@/components/product/product-card";
 import { ColourSwatches } from "@/components/product/colour-swatches";
 import { ReceiptIcon, ShieldIcon, TruckIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, businessId, businessJsonLd, jsonLdHtml } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/product/[code]">): Promise<Metadata> {
   // Metadata is built as a guest on purpose: link previews must never contain a rate.
@@ -43,25 +44,36 @@ export default async function ProductPage({ params }: PageProps<"/product/[code]
     ["Wash", product.washCare],
   ].filter(([, v]) => v);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    sku: product.code,
-    description: product.description,
-    brand: { "@type": "Brand", name: site.name },
-    color: product.availableColours.map((c) => c.name).join(", "),
-    material: product.fabric,
-    category: product.categoryName,
-    ...(product.coverImageId && { image: new URL(`/api/img/${product.coverImageId}/card.webp`, siteUrl()).toString() }),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      url,
+      name: product.name,
+      sku: product.code,
+      description: product.description,
+      brand: { "@type": "Brand", name: site.name },
+      manufacturer: { "@id": businessId() },
+      size: product.sizes,
+      color: product.availableColours.map((c) => c.name).join(", "),
+      material: product.fabric,
+      category: product.categoryName,
+      ...(product.coverImageId && {
+        image: new URL(`/api/img/${product.coverImageId}/card.webp`, siteUrl()).toString(),
+      }),
+    },
+    businessJsonLd(),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Catalog", path: "/catalog" },
+      { name: product.categoryName, path: `/catalog/${product.categorySlug}` },
+      { name: product.code, path: `/product/${product.code}` },
+    ]),
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-4 pb-24 lg:px-6 lg:pt-8 lg:pb-0">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
         <Link href="/" className="hover:text-maroon">
           Home

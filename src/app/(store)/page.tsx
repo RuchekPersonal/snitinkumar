@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { businessId, businessJsonLd, jsonLdHtml, siteFaqs } from "@/lib/structured-data";
 import { site, siteUrl } from "@/lib/site";
 import { getViewer } from "@/lib/server/session";
 import { listCategories, listFacets, listTrending } from "@/lib/server/catalog";
@@ -21,26 +22,6 @@ export const metadata: Metadata = {
   title: { absolute: `Kurti Manufacturer & Wholesaler in Ahmedabad | ${site.name}` },
 };
 
-// Plain answers to what shop owners search for — shown on the page and given to search engines.
-const faqs = [
-  {
-    q: "Where is the S. Nitinkumar kurti shop in Ahmedabad?",
-    a: `Our wholesale shop is at ${site.address}, just outside Raipur Gate in the N C Market textile area. Open ${site.hours}.`,
-  },
-  {
-    q: "Are you a kurti manufacturer or a trader?",
-    a: "We are the manufacturer. Every kurti and suit set is designed, cut, stitched and finished in our own unit in Ahmedabad and sold direct to shops at wholesale rates.",
-  },
-  {
-    q: "What is the minimum wholesale order?",
-    a: "Minimum 3 pieces per design, so you can try new designs in your shop without buying in bulk.",
-  },
-  {
-    q: "Do you supply kurtis outside Ahmedabad?",
-    a: "Yes. We dispatch across India within 48 hours by the transport of your choice. Send us your shop name and city on WhatsApp for the rate card.",
-  },
-];
-
 export default async function HomePage() {
   const viewer = await getViewer();
   const [categories, trending, facets, home] = await Promise.all([
@@ -58,40 +39,19 @@ export default async function HomePage() {
 
   const origin = siteUrl().origin;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": ["ClothingStore", "WholesaleStore"],
-      "@id": `${origin}/#business`,
-      name: site.name,
-      description: site.description,
-      url: origin,
-      logo: new URL("/icon-512.png", siteUrl()).toString(),
-      image: new URL("/og-default.jpg", siteUrl()).toString(),
-      email: site.email,
-      telephone: site.helplineTel,
-      address: { "@type": "PostalAddress", ...site.postalAddress, addressCountry: "IN" },
-      hasMap: site.mapsUrl,
-      areaServed: [{ "@type": "City", name: "Ahmedabad" }, { "@type": "Country", name: "India" }],
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "10:00",
-        closes: "19:00",
-      },
-      knowsAbout: ["Kurtis", "Kurti sets", "3-piece suit sets", "Wholesale women's ethnic wear"],
-    },
+    businessJsonLd(categories),
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${origin}/#website`,
       name: site.name,
       url: origin,
-      publisher: { "@id": `${origin}/#business` },
+      publisher: { "@id": businessId() },
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
+      mainEntity: siteFaqs.map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -103,7 +63,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLdHtml(jsonLd)}
       />
 
       {/* Hero — photo carousel (Admin → Home page) with the copy on top */}
@@ -299,7 +259,7 @@ export default async function HomePage() {
           <div>
             <h2 className="font-serif text-[22px] lg:text-[26px]">Questions shop owners ask</h2>
             <div className="mt-3 divide-y divide-line border-y border-line">
-              {faqs.map((f) => (
+              {siteFaqs.map((f) => (
                 <details key={f.q} className="group py-3">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold">
                     {f.q}

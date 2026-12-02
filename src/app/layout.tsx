@@ -18,9 +18,11 @@ export const metadata: Metadata = {
     "3 piece suit sets wholesale Ahmedabad",
     "rayon kurti wholesale",
   ],
-  ...(process.env.GOOGLE_SITE_VERIFICATION && {
-    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-  }),
+  // Search Console (Google) and Webmaster Tools (Bing, which also feeds ChatGPT search) ownership tags.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
+    ...(process.env.BING_SITE_VERIFICATION && { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }),
+  },
   openGraph: {
     type: "website",
     siteName: site.name,

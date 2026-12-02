@@ -165,6 +165,7 @@ export async function listFacets() {
     fabrics: snap.fabrics.filter((f) => products.some((p) => p.fabric === f)),
     colours: snap.colours.filter((c) => products.some((p) => p.colours.includes(c))),
     sizes: snap.sizes,
+    sizesInUse: snap.sizes.filter((s) => products.some((p) => p.sizes.includes(s))),
     totalDesigns: products.length,
     newCount: products.filter(isNew).length,
   };

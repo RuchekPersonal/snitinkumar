@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { ContentPage } from "@/components/content-page";
 import { WhatsAppIcon } from "@/components/icons";
 import { site } from "@/lib/site";
+import { businessJsonLd, jsonLdHtml } from "@/lib/structured-data";
 import { generalEnquiryText, waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMeta({
@@ -14,6 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function ContactPage() {
   return (
     <ContentPage eyebrow="Contact" title="Talk to us on WhatsApp">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(businessJsonLd())} />
       <p>The fastest way to reach us is WhatsApp. We reply within business hours ({site.hours}).</p>
       <a
         href={waLink(generalEnquiryText)}
