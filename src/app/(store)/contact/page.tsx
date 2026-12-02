@@ -6,8 +6,8 @@ import { site } from "@/lib/site";
 import { generalEnquiryText, waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact",
-  description: `WhatsApp ${site.helplineDisplay} · ${site.hours}.`,
+  title: "Contact — Wholesale Kurti Shop in Ahmedabad",
+  description: `Visit our wholesale kurti shop at ${site.address}. WhatsApp ${site.helplineDisplay} · ${site.hours}.`,
   path: "/contact",
 });
 
@@ -35,7 +35,12 @@ export default function ContactPage() {
             {site.email}
           </a>
         </li>
-        <li>Address: {site.address}</li>
+        <li>
+          Address: {site.address} ·{" "}
+          <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="font-semibold text-maroon">
+            Directions
+          </a>
+        </li>
       </ul>
     </ContentPage>
   );

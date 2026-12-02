@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site, siteUrl } from "@/lib/site";
 
-const defaultTitle = `${site.name} — Wholesale Kurtis, Straight from the Maker`;
+const defaultTitle = `Kurti Manufacturer & Wholesaler in Ahmedabad | ${site.name}`;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
@@ -10,12 +10,17 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "wholesale kurtis",
-    "kurti manufacturer",
-    "kurti wholesaler Ahmedabad",
-    "3 piece suit sets wholesale",
+    "kurti manufacturer in Ahmedabad",
+    "kurti wholesaler in Ahmedabad",
+    "wholesale kurti shop in Ahmedabad",
+    "kurtis in Ahmedabad",
+    "kurti wholesale market Ahmedabad",
+    "3 piece suit sets wholesale Ahmedabad",
     "rayon kurti wholesale",
   ],
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
   openGraph: {
     type: "website",
     siteName: site.name,

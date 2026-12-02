@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/product/[code]">)
   if (!product) return {};
   return pageMeta({
     title: `${product.code} · ${product.name}`,
-    description: `${product.fabric} · Sizes ${sizesLabel(product.sizes)} · Min ${product.moq} pcs · Wholesale only — log in for rate.`,
+    description: `${product.fabric} · Sizes ${sizesLabel(product.sizes)} · Min ${product.moq} pcs · Wholesale from our Ahmedabad unit — log in for rate.`,
     path: `/product/${product.code}`,
     image: product.coverImageId
       ? { url: `/api/img/${product.coverImageId}/og.jpg`, width: 1200, height: 630, alt: product.name }

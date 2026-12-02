@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Native modules (image processing, password hashing) stay out of the server bundle.
   serverExternalPackages: ["sharp", "@node-rs/argon2"],
+  // The Vercel address serves the same site; send shoppers and search engines to the real domain.
+  // Admin and API stay put so a signed-in admin (and any unsent order draft) isn't lost.
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!admin|api).*)",
+        has: [{ type: "host", value: "snitinkumar.vercel.app" }],
+        destination: "https://www.snitinkumar.in/:path",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

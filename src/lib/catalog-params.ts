@@ -39,7 +39,7 @@ export function filtersToQuery(f: CatalogFilters): string {
 // Page titles, shared by the server metadata and the browser (which updates the tab title
 // itself when a filter link changes the page in place).
 export const catalogTitles = {
-  all: "Wholesale Kurti Catalogue",
+  all: "Wholesale Kurti Catalogue — Ahmedabad Manufacturer",
   newArrivals: "New Arrivals — Latest Kurti Designs",
-  category: (name: string) => `${name} — Wholesale Catalogue`,
+  category: (name: string) => `${name} Wholesale in Ahmedabad`,
 };
