@@ -8,7 +8,13 @@ export const site = {
   helplineDisplay: "+91 88662 38147",
   helplineTel: "+918866238147",
   email: "snitinkumar@gmail.com",
-  address: "Textile Market, Ring Road, Ahmedabad, Gujarat", // placeholder
+  address: "B-2039, Citi Center-2, O/s. Raipur Gate, Raipur, N C Market, Ahmedabad- 380002, Gujarat",
+  postalAddress: {
+    streetAddress: "B-2039, Citi Center-2, O/s. Raipur Gate, Raipur, N C Market",
+    addressLocality: "Ahmedabad",
+    postalCode: "380002",
+    addressRegion: "Gujarat",
+  },
   hours: "Mon–Sat 10am–7pm",
   newArrivalDays: 14,
 } as const;

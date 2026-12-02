@@ -33,7 +33,7 @@ export default async function HomePage() {
     logo: new URL("/icon-512.png", siteUrl()).toString(),
     email: site.email,
     telephone: site.helplineTel,
-    address: { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "IN" },
+    address: { "@type": "PostalAddress", ...site.postalAddress, addressCountry: "IN" },
   };
 
   return (
